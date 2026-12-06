@@ -1,0 +1,501 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0b1120;
+    color: #e2e8f0;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 35px 40px;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    font-size: 22px;
+    width: 43px;
+    height: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.brand h1 {
+    font-size: 21px;
+    letter-spacing: 0.5px;
+}
+
+.brand p {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.system-status {
+    color: #22c55e;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+/* Main content */
+
+main {
+    margin-top: 45px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.page-heading h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.alert-count {
+    color: #94a3b8;
+    background: #172033;
+    border: 1px solid #293548;
+    padding: 9px 13px;
+    border-radius: 6px;
+    font-size: 11px;
+    letter-spacing: 0.7px;
+}
+
+/* Alerts panel */
+
+.alerts-panel {
+    background: #111b2e;
+    border: 1px solid #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 24px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.panel-heading h3 {
+    font-size: 15px;
+}
+
+.panel-heading span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #162237;
+}
+
+th {
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    padding: 16px 24px;
+}
+
+td {
+    padding: 19px 24px;
+    border-top: 1px solid #1e293b;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+tbody tr:hover {
+    background: #17243a;
+}
+
+.ip-address {
+    color: #60a5fa;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.timestamp {
+    color: #64748b;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Priority labels */
+
+.priority {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.priority.high {
+    background: #451c26;
+    color: #f87171;
+}
+
+.priority.medium {
+    background: #45351b;
+    color: #fbbf24;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 35px;
+    color: #64748b;
+}
+
+/* Footer */
+
+footer {
+    margin-top: 35px;
+    color: #475569;
+    font-size: 11px;
+    text-align: center;
+}
+
+footer span {
+    padding: 0 5px;
+}
+
+
+/* Alert ID */
+
+.alert-id {
+    color: #94a3b8;
+    font-family: monospace;
+    font-weight: 600;
+}
+
+/* Investigation button */
+
+.investigate-button {
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #38bdf8;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.investigate-button:hover {
+    background-color: rgba(56, 189, 248, 0.18);
+    border-color: #38bdf8;
+}
+
+/* Back button */
+
+.back-button {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.back-button:hover {
+    color: #38bdf8;
+}
+
+/* Alert investigation */
+
+.details-content {
+    padding: 25px;
+}
+
+.detail-field {
+    margin-bottom: 24px;
+}
+
+.detail-field:last-child {
+    margin-bottom: 0;
+}
+
+.detail-label {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.detail-field p {
+    margin-top: 10px;
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+.additional-panel {
+    margin-top: 25px;
+}
+
+/* Attempted users */
+
+.users-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    margin-top: 15px;
+    list-style: none;
+}
+
+.users-list li {
+    padding: 10px 16px;
+    background-color: rgba(148, 163, 184, 0.05);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+
+
+
+
+
+
+/* Response actions */
+
+.response-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.response-actions form {
+    margin: 0;
+}
+
+.action-description {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Block IP button */
+
+.block-button {
+    padding: 12px 20px;
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #f87171;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.block-button:hover {
+    background-color: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+}
+
+/* Ignore alert button */
+
+.ignore-button {
+    padding: 12px 20px;
+    background-color: rgba(148, 163, 184, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    color: #94a3b8;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ignore-button:hover {
+    background-color: rgba(148, 163, 184, 0.18);
+    color: #e2e8f0;
+}
+
+/* Log upload panel */
+
+.upload-panel {
+    margin-bottom: 25px;
+}
+
+.upload-content {
+    padding: 25px;
+}
+
+.upload-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* File input */
+
+.upload-form input[type="file"] {
+    padding: 10px;
+    background-color: rgba(148, 163, 184, 0.05);
+    color: #94a3b8;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    font-size: 13px;
+    max-width: 100%;
+}
+
+.upload-form input::file-selector-button {
+    padding: 8px 12px;
+    margin-right: 12px;
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Upload button */
+
+.upload-button {
+    padding: 12px 20px;
+    background-color: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #38bdf8;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.upload-button:hover {
+    background-color: rgba(56, 189, 248, 0.2);
+    border-color: #38bdf8;
+}
+
+.upload-description {
+    margin-top: 15px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Current file */
+
+.current-file {
+    margin-top: 20px;
+    padding: 14px;
+    background-color: rgba(34, 197, 94, 0.06);
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    border-radius: 6px;
+    color: #86efac;
+    font-size: 13px;
+}
+
+/* Upload errors */
+
+.upload-error {
+    margin-top: 15px;
+    padding: 14px;
+    background-color: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #f87171;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* Supported log format */
+
+.format-guide {
+    margin-top: 25px;
+    padding: 16px;
+    background-color: rgba(148, 163, 184, 0.03);
+    border: 1px solid #334155;
+    border-radius: 6px;
+}
+
+.format-guide summary {
+    color: #38bdf8;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.format-guide p,
+.format-guide li {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.log-example {
+    background-color: #080e19;
+    color: #86efac;
+    padding: 15px;
+    border: 1px solid #273449;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 12px;
+    overflow-x: auto;
+}

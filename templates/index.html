@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BridgeWatch | Security Alerts</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <div class="brand">
+                <span class="brand-icon">B</span>
+
+                <div>
+                    <h1>BridgeWatch</h1>
+                    <p>Security Monitoring</p>
+                </div>
+            </div>
+
+            <span class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </span>
+
+        </header>
+
+        <main>
+
+            <div class="page-heading">
+
+                <div>
+                    <h2>Security Alerts</h2>
+
+                    <p>
+                        Detected authentication threats and suspicious activity.
+                    </p>
+                </div>
+
+                <span class="alert-count">
+                    {{ alerts|length }} ALERTS
+                </span>
+
+            </div>
+
+
+            <!-- Log upload -->
+
+            <section class="alerts-panel upload-panel">
+
+                <div class="panel-heading">
+                    <h3>Log Analysis</h3>
+                    <span>Upload authentication logs</span>
+                </div>
+
+                <div class="upload-content">
+
+                    <form method="POST"
+                          action="{{ url_for('upload_logs') }}"
+                          enctype="multipart/form-data"
+                          class="upload-form">
+
+                        <input type="file"
+                               name="log_file"
+                               id="log_file"
+                               accept=".log,.txt"
+                               required>
+
+                        <button type="submit"
+                                class="upload-button">
+                            Analyze Logs
+                        </button>
+
+                    </form>
+
+                    <p class="upload-description">
+                        Supported files: .log and .txt.
+                        Maximum file size: 5 MB.
+                    </p>
+
+                    {% if error %}
+
+                        <div class="upload-error">
+                            {{ error }}
+                        </div>
+
+                    {% endif %}
+
+                    {% if current_file %}
+
+                        <div class="current-file">
+                            Currently analyzed file:
+
+                            <strong>{{ current_file }}</strong>
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- Supported format -->
+
+                    <details class="format-guide">
+
+                        <summary>
+                            View supported log format
+                        </summary>
+
+                        <p>
+                            BridgeWatch analyzes SSH authentication logs
+                            using the following structure:
+                        </p>
+
+                        <pre class="log-example">2026 Nov 21 18:44:50 server sshd[1234]: Failed password for root from 203.0.113.46 port 54321 ssh2</pre>
+
+                        <pre class="log-example">2026 Nov 21 18:45:10 server sshd[1235]: Accepted password for admin from 192.0.2.10 port 54322 ssh2</pre>
+
+                        <p>
+                            You can modify timestamps, usernames,
+                            IP addresses and ports while preserving
+                            the supported structure.
+                        </p>
+
+                        <p>
+                            Supported authentication events:
+                        </p>
+
+                        <ul>
+                            <li>Failed password</li>
+                            <li>Accepted password</li>
+                        </ul>
+
+                    </details>
+
+                </div>
+
+            </section>
+
+
+            <!-- Alerts dashboard -->
+
+            <section class="alerts-panel">
+
+                <div class="panel-heading">
+                    <h3>Alert Overview</h3>
+                    <span>Latest detections</span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>PRIORITY</th>
+                                <th>SOURCE IP</th>
+                                <th>REASON</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for alert in alerts %}
+
+                            <tr>
+
+                                <td class="alert-id">
+                                    #{{ alert.id }}
+                                </td>
+
+                                <td>
+                                    <span class="priority {{ alert.priority|lower }}">
+                                        {{ alert.priority }}
+                                    </span>
+                                </td>
+
+                                <td class="ip-address">
+                                    {{ alert.ip }}
+                                </td>
+
+                                <td>
+                                    {{ alert.reason }}
+                                </td>
+
+                                <td>
+                                    <a class="investigate-button"
+                                       href="{{ url_for('alert_details', alert_id=alert.id) }}">
+
+                                        Investigate
+
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+
+                                <td colspan="5" class="empty-state">
+
+                                    {% if current_file %}
+
+                                        No active alerts.
+
+                                    {% else %}
+
+                                        Upload a log file to start an analysis.
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            BridgeWatch <span>·</span> Security Monitoring Tool
+        </footer>
+
+    </div>
+
+</body>
+</html>

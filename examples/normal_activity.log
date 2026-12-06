@@ -1,0 +1,5 @@
+2026 Nov 21 18:44:00 server sshd[1200]: Failed password for daniel from 192.0.2.10 port 54000 ssh2
+2026 Nov 21 18:44:20 server sshd[1201]: Accepted password for daniel from 192.0.2.10 port 54001 ssh2
+2026 Nov 21 18:44:40 server sshd[1202]: Accepted password for daniel from 192.0.2.10 port 54002 ssh2
+2026 Nov 21 18:45:00 server sshd[1203]: Failed password for daniel from 192.0.2.10 port 54003 ssh2
+2026 Nov 21 18:45:20 server sshd[1204]: Accepted password for daniel from 192.0.2.10 port 54004 ssh2
