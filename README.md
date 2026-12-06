@@ -1,12 +1,12 @@
-# ssh-log-analyzer
+# SSH Log Analyzer
 
-This is a lightweight SSH authentication log analysis and security alert management tool developed as a personal cybersecurity learning project.
+SSH Log Analyzer is a lightweight SSH authentication log analysis and security alert management tool developed as a personal cybersecurity learning project.
 
 It analyzes historical authentication logs, identifies suspicious activity using rule-based detection, correlates security indicators, and provides a web dashboard for investigating and managing alerts.
 
 ## Project Purpose
 
-I developed BridgeWatch to improve my understanding of cybersecurity, software architecture, and security monitoring through a practical project.
+I developed SSH Log Analyzer to improve my understanding of cybersecurity, software architecture, and security monitoring through a practical project.
 
 My main learning objectives were:
 
@@ -51,7 +51,7 @@ These thresholds are experimental rules chosen for this project. They are not un
 
 ## Architecture
 
-BridgeWatch separates log analysis, application logic, alert management, and presentation.
+SSH Log Analyzer separates log analysis, application logic, alert management, and presentation.
 
 ```mermaid
 flowchart TD
@@ -93,7 +93,7 @@ The project was developed using Python 3.10 in an Ubuntu/WSL environment.
 Clone or download the repository, then open a terminal in the project root.
 
 ```bash
-cd BridgeWatch
+cd ssh-log-analyzer
 python3 -m venv .venv
 source .venv/bin/activate
 pip install Flask
@@ -112,7 +112,7 @@ Run the application from the project root. The current Flask development server 
 
 ## How to Use
 
-1. Open the BridgeWatch dashboard.
+1. Open the SSH Log Analyzer dashboard.
 2. Select a `.log` or `.txt` file using the upload form.
 3. Click **Analyze Logs**.
 4. Review the generated security alerts.
@@ -125,7 +125,7 @@ The configured upload request limit is 5 MB.
 
 ## Supported Log Format
 
-BridgeWatch is designed for SSH password authentication logs following this example structure, including an explicit year in the timestamp:
+SSH Log Analyzer is designed for SSH password authentication logs following this example structure, including an explicit year in the timestamp:
 
 ```text
 2026 Nov 21 18:44:50 server sshd[1234]: Failed password for root from 203.0.113.46 port 54321 ssh2
@@ -145,7 +145,7 @@ BridgeWatch is designed for SSH password authentication logs following this exam
 
 The current parser extracts the timestamp, authentication outcome, username, and IPv4 address. It does not fully validate every field in the example structure.
 
-Users can create synthetic test logs by modifying timestamps, usernames, IP addresses, and ports while preserving the expected structure. BridgeWatch is not a universal log analyzer and does not support every SSH log format.
+Users can create synthetic test logs by modifying timestamps, usernames, IP addresses, and ports while preserving the expected structure. SSH Log Analyzer is not a universal log analyzer and does not support every SSH log format.
 
 ## Example Logs
 
@@ -209,4 +209,4 @@ The purpose of using AI was to reduce time spent on supporting implementation ta
 
 ## Disclaimer
 
-BridgeWatch is an educational proof of concept intended for local testing and demonstration. It is not designed to replace a production SIEM, IDS, IPS, firewall, or professional security monitoring solution.
+SSH Log Analyzer is an educational proof of concept intended for local testing and demonstration. It is not designed to replace a production SIEM, IDS, IPS, firewall, or professional security monitoring solution.
